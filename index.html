@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDDROP — Blood Donor & Receiver Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ======================== NAV ======================== -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg class="logo-icon" viewBox="0 0 32 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2C16 2 29 14 29 22.5C29 30.5 23.2 36 16 36C8.8 36 3 30.5 3 22.5C3 14 16 2 16 2Z" fill="#C8102E"/>
+      <path d="M11 17C13 21 16 23 16 23C16 23 19 21 21 17" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+    REDDROP
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#register">Register</a>
+    <a href="#faq">FAQ</a>
+    <a href="#register" class="nav-cta">Donate Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<section class="hero" id="home">
+  <!-- Background decorative blobs -->
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <!-- Subtle dot grid -->
+  <div class="hero-dots"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Live donor network active across India
+    </div>
+
+    <h1 class="hero-title">
+      Give Blood.<br>
+      <em>Save Lives.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Connecting voluntary blood donors with patients in need — instantly, securely, and when every second counts.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#register" class="btn-primary">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Become a Donor
+      </a>
+      <a href="#register" class="btn-outline">Request Blood →</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="12400">0</span>
+        <span class="hero-stat-label">Registered Donors</span>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="3800">0</span>
+        <span class="hero-stat-label">Lives Saved</span>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-target="98">0</span><span class="hero-stat-sym">%</span>
+        <span class="hero-stat-label">Match Success</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero illustration panel -->
+  <div class="hero-visual">
+    <div class="visual-card">
+      <!-- Central drop -->
+      <div class="drop-wrap">
+        <svg class="drop-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="dropGrad" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FF4D6A"/>
+              <stop offset="100%" stop-color="#9B0A22"/>
+            </radialGradient>
+            <filter id="dropShadow">
+              <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#C8102E" flood-opacity="0.25"/>
+            </filter>
+          </defs>
+          <path d="M100 4C100 4 178 80 178 148C178 196 143 234 100 234C57 234 22 196 22 148C22 80 100 4 100 4Z" fill="url(#dropGrad)" filter="url(#dropShadow)"/>
+          <ellipse cx="72" cy="88" rx="16" ry="28" fill="white" fill-opacity="0.18" transform="rotate(-18 72 88)"/>
+        </svg>
+        <div class="drop-type" id="bloodTypeBadge">O−</div>
+      </div>
+
+      <!-- Floating blood type chips -->
+      <div class="chip chip-1">A+</div>
+      <div class="chip chip-2">B−</div>
+      <div class="chip chip-3">AB+</div>
+      <div class="chip chip-4">O+</div>
+      <div class="chip chip-5">A−</div>
+
+      <!-- Match indicator card -->
+      <div class="match-card">
+        <div class="match-pulse"></div>
+        <div class="match-text">
+          <strong>Match Found</strong>
+          <span>2 donors nearby · O− available</span>
+        </div>
+      </div>
+
+      <!-- Donation ring -->
+      <svg class="ring-svg" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="180" cy="180" r="160" stroke="#C8102E" stroke-width="1" stroke-dasharray="6 14" opacity="0.25"/>
+        <circle cx="180" cy="180" r="130" stroke="#C8102E" stroke-width="0.5" stroke-dasharray="3 18" opacity="0.12"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== HOW IT WORKS ======================== -->
+<section class="how" id="how">
+  <div class="section-header">
+    <span class="section-label reveal">The Process</span>
+    <h2 class="section-title reveal reveal-d1">How It <em>Works</em></h2>
+    <p class="section-body reveal reveal-d2">
+      A streamlined four-step process that connects donors and receivers within minutes — from registration to donation completed.
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </div>
+      <span class="step-num">01</span>
+      <h3>Register</h3>
+      <p>Create your secure account as a donor or receiver. Provide your blood group, location, and contact details. Verification takes under 2 minutes.</p>
+    </div>
+
+    <div class="step reveal reveal-d1">
+      <div class="step-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+        </svg>
+      </div>
+      <span class="step-num">02</span>
+      <h3>Match</h3>
+      <p>Our algorithm instantly matches compatible donors within your area based on blood group, eligibility, and real-time availability status.</p>
+    </div>
+
+    <div class="step reveal reveal-d2">
+      <div class="step-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+      </div>
+      <span class="step-num">03</span>
+      <h3>Notify</h3>
+      <p>Eligible donors receive immediate alerts via email and in-app notification. Urgent requests reach all compatible donors simultaneously.</p>
+    </div>
+
+    <div class="step reveal reveal-d3">
+      <div class="step-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </div>
+      <span class="step-num">04</span>
+      <h3>Donate</h3>
+      <p>Donor accepts the request, contact details are shared securely, and the donation is completed. The system updates eligibility automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== STATS ======================== -->
+<section class="stats-section">
+  <div class="stats-label reveal">Our Impact</div>
+  <h2 class="stats-heading reveal reveal-d1">Numbers That <em>Matter</em></h2>
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <div class="stat-value">
+        <span class="count-up" data-target="12400">0</span>
+        <span class="stat-plus">+</span>
+      </div>
+      <div class="stat-label">Registered Donors</div>
+      <div class="stat-trend">↑ 18% this month</div>
+    </div>
+
+    <div class="stat-card reveal reveal-d1">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="stat-value">
+        <span class="count-up" data-target="3800">0</span>
+        <span class="stat-plus">+</span>
+      </div>
+      <div class="stat-label">Requests Fulfilled</div>
+      <div class="stat-trend">↑ 12% this month</div>
+    </div>
+
+    <div class="stat-card reveal reveal-d2">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="stat-value">
+        <span class="count-up" data-target="98">0</span>
+        <span class="stat-plus">%</span>
+      </div>
+      <div class="stat-label">Match Success Rate</div>
+      <div class="stat-trend">Industry leading</div>
+    </div>
+
+    <div class="stat-card reveal reveal-d3">
+      <div class="stat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="stat-value">
+        <span class="count-up" data-target="48">0</span>
+        <span class="stat-plus">H</span>
+      </div>
+      <div class="stat-label">Avg. Response Time</div>
+      <div class="stat-trend">Often under 2 hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== BLOOD TYPES ======================== -->
+<section class="bloodtypes" id="bloodtypes">
+  <div class="section-header">
+    <span class="section-label reveal">Compatibility</span>
+    <h2 class="section-title reveal reveal-d1">All Blood <em>Types</em></h2>
+    <p class="section-body reveal reveal-d2">Our network supports all eight blood types. O-negative donors are universal — they can donate to any recipient.</p>
+  </div>
+  <div class="bt-grid">
+    <div class="bt-card universal reveal">
+      <div class="bt-glow"></div>
+      <div class="bt-type">O−</div>
+      <div class="bt-label">Universal Donor</div>
+      <div class="bt-star">★</div>
+    </div>
+    <div class="bt-card reveal reveal-d1"><div class="bt-type">O+</div><div class="bt-label">Most Common</div></div>
+    <div class="bt-card reveal reveal-d1"><div class="bt-type">A+</div><div class="bt-label">Common</div></div>
+    <div class="bt-card reveal reveal-d1"><div class="bt-type">A−</div><div class="bt-label">Rare</div></div>
+    <div class="bt-card reveal reveal-d2"><div class="bt-type">B+</div><div class="bt-label">Common</div></div>
+    <div class="bt-card reveal reveal-d2"><div class="bt-type">B−</div><div class="bt-label">Rare</div></div>
+    <div class="bt-card reveal reveal-d2"><div class="bt-type">AB+</div><div class="bt-label">Universal Recipient</div></div>
+    <div class="bt-card reveal reveal-d3"><div class="bt-type">AB−</div><div class="bt-label">Rare</div></div>
+  </div>
+</section>
+
+<!-- ======================== FEATURES ======================== -->
+<section class="features" id="features">
+  <div class="section-header">
+    <span class="section-label reveal">Platform</span>
+    <h2 class="section-title reveal reveal-d1">Built for <em>Emergencies</em></h2>
+    <p class="section-body reveal reveal-d2">Every feature designed to reduce time-to-donation and increase lives saved.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card feat-large reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <h3>Smart Location Matching</h3>
+      <p>Geo-based algorithm finds the closest compatible donors in real-time, minimizing travel time and maximizing urgency response.</p>
+      <div class="feat-map">
+        <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="140" cy="70" r="55" stroke="#C8102E" stroke-width="0.75" stroke-dasharray="4 8" opacity="0.3"/>
+          <circle cx="140" cy="70" r="30" stroke="#C8102E" stroke-width="0.75" stroke-dasharray="2 6" opacity="0.2"/>
+          <circle cx="140" cy="70" r="6" fill="#C8102E" opacity="0.9"/>
+          <circle cx="140" cy="70" r="10" fill="#C8102E" opacity="0.2"/>
+          <circle cx="100" cy="48" r="4" fill="#C8102E" opacity="0.6"/>
+          <circle cx="174" cy="55" r="4" fill="#C8102E" opacity="0.6"/>
+          <circle cx="115" cy="96" r="4" fill="#C8102E" opacity="0.6"/>
+          <circle cx="165" cy="92" r="4" fill="#C8102E" opacity="0.6"/>
+          <line x1="140" y1="70" x2="100" y2="48" stroke="#C8102E" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.4"/>
+          <line x1="140" y1="70" x2="174" y2="55" stroke="#C8102E" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.4"/>
+          <line x1="140" y1="70" x2="115" y2="96" stroke="#C8102E" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="feat-card reveal reveal-d1">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+      <h3>Privacy First</h3>
+      <p>Contact details are hidden until a donor explicitly accepts. Bcrypt + JWT secured throughout.</p>
+    </div>
+
+    <div class="feat-card reveal reveal-d2">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h3>90-Day Eligibility Guard</h3>
+      <p>Automatic cooldown tracking so donors are protected and notified exactly when eligible again.</p>
+    </div>
+
+    <div class="feat-card reveal reveal-d1">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+      </div>
+      <h3>Instant Alerts</h3>
+      <p>Multi-channel notifications via email and in-app push. Critical requests reach all compatible donors at once.</p>
+    </div>
+
+    <div class="feat-card feat-red reveal reveal-d2">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <h3>Live Dashboard</h3>
+      <p>Admins and hospitals track active requests, donor availability, and completion rates in real time.</p>
+    </div>
+
+    <div class="feat-card reveal reveal-d3">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </div>
+      <h3>Donation History</h3>
+      <p>Every donation logged with timestamps. Donors build a verified record of contributions over time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== REGISTER ======================== -->
+<section class="register" id="register">
+  <div class="register-grid">
+    <!-- Form panel -->
+    <div class="register-form-panel reveal">
+      <div class="form-tabs">
+        <button class="tab-btn active" id="tab-donor" onclick="switchTab('donor')">I Want to Donate</button>
+        <button class="tab-btn" id="tab-receiver" onclick="switchTab('receiver')">I Need Blood</button>
+      </div>
+
+      <!-- Donor form -->
+      <form id="form-donor" onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Blood Type</label>
+            <select required>
+              <option value="">Select type</option>
+              <option>O+</option><option>O−</option>
+              <option>A+</option><option>A−</option>
+              <option>B+</option><option>B−</option>
+              <option>AB+</option><option>AB−</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>City / Location</label>
+          <input type="text" placeholder="e.g. Mumbai, Maharashtra" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" required>
+        </div>
+        <button type="submit" class="btn-primary btn-full">
+          Register as Donor
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <!-- Receiver form -->
+      <form id="form-receiver" style="display:none" onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Patient Name</label>
+            <input type="text" placeholder="Patient's full name" required>
+          </div>
+          <div class="form-group">
+            <label>Blood Type Needed</label>
+            <select required>
+              <option value="">Select type</option>
+              <option>O+</option><option>O−</option>
+              <option>A+</option><option>A−</option>
+              <option>B+</option><option>B−</option>
+              <option>AB+</option><option>AB−</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Email</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Urgency Level</label>
+            <select required>
+              <option value="">Select urgency</option>
+              <option>Critical (within hours)</option>
+              <option>High (within 24h)</option>
+              <option>Medium (2-3 days)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Hospital / Location</label>
+          <input type="text" placeholder="Hospital name & city" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" required>
+        </div>
+        <button type="submit" class="btn-primary btn-full btn-urgent">
+          Submit Blood Request
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Info panel -->
+    <div class="register-info reveal reveal-d2">
+      <h3>Who Can <em>Donate?</em></h3>
+      <p>Most healthy adults between 18–65 can donate blood. Review the eligibility criteria below before registering.</p>
+      <ul class="eligibility-list">
+        <li><span class="check-icon">✓</span> Age 18–65 years</li>
+        <li><span class="check-icon">✓</span> Weight ≥ 50kg (110 lbs)</li>
+        <li><span class="check-icon">✓</span> Haemoglobin ≥ 12.5 g/dL</li>
+        <li><span class="check-icon">✓</span> No blood donation in last 90 days</li>
+        <li><span class="check-icon">✓</span> No fever, cold, or active infection</li>
+        <li><span class="check-icon">✓</span> Not pregnant or recently delivered</li>
+        <li><span class="check-icon">✓</span> No recent tattoo or piercing (6 months)</li>
+        <li><span class="check-icon">✓</span> Not on blood-thinning medications</li>
+      </ul>
+      <div class="info-note">
+        <span class="note-label">Good to know</span>
+        <p>One blood donation can save up to <strong>three lives</strong>. The entire process takes about 45 minutes, and your body replaces the donated blood within 4–8 weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== TESTIMONIALS ======================== -->
+<section class="testimonials">
+  <div class="section-header">
+    <span class="section-label reveal">Stories</span>
+    <h2 class="section-title reveal reveal-d1">Real Lives <em>Saved</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="testi-quote">"</div>
+      <p>My father needed AB− blood after emergency surgery. Within two hours of posting on REDDROP, we had two donors ready. The platform literally saved his life.</p>
+      <div class="testi-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">Priya Mehta</div>
+          <div class="author-info">Receiver · Mumbai, MH</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-d1">
+      <div class="testi-quote">"</div>
+      <p>I've donated three times through REDDROP. The 90-day reminder notification is brilliant — it tells me exactly when I'm eligible again. No guesswork needed.</p>
+      <div class="testi-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rajan Iyer</div>
+          <div class="author-info">Donor · Bangalore, KA · 3 donations</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial reveal reveal-d2">
+      <div class="testi-quote">"</div>
+      <p>As a hospital admin, we use REDDROP to quickly find donors when our blood bank runs critically low. The response time is far better than any traditional system.</p>
+      <div class="testi-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Dr. Suresh Nair</div>
+          <div class="author-info">Hospital Administrator · Chennai, TN</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== EMERGENCY CTA ======================== -->
+<section class="emergency">
+  <div class="emergency-inner">
+    <div class="emergency-pulse"></div>
+    <span class="section-label reveal" style="color:rgba(255,255,255,0.6)">Urgent?</span>
+    <h2 class="emergency-title reveal reveal-d1">Need Blood <br><em>Right Now?</em></h2>
+    <p class="reveal reveal-d2">
+      Submit an emergency request and our system will immediately notify all compatible donors in your area. Average response time under 2 hours.
+    </p>
+    <div class="emergency-actions reveal reveal-d3">
+      <a href="#register" class="btn-white">Emergency Request →</a>
+      <a href="tel:+911800000000" class="btn-outline-white">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 16.352V17.5a1.5 1.5 0 01-1.5 1.5H15C7.82 19 2 13.18 2 6V3.5z" stroke="currentColor" stroke-width="1.5"/></svg>
+        Call Helpline
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FAQ ======================== -->
+<section class="faq" id="faq">
+  <div class="section-header">
+    <span class="section-label reveal">Questions</span>
+    <h2 class="section-title reveal reveal-d1">Frequently <em>Asked</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-col">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>How does the 90-day restriction work?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">After a completed donation, the system automatically marks you as ineligible for 90 days. You won't appear in search results or receive notifications during this period. You'll get an automatic email when eligibility is restored.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>Is my personal data secure on REDDROP?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">Yes. Your contact information is never shown to receivers until you explicitly accept a donation request. We use bcrypt password hashing, JWT authentication, HTTPS encryption, and role-based access controls throughout.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>Which blood types does REDDROP support?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">All eight: O+, O−, A+, A−, B+, B−, AB+, AB−. Our matching algorithm understands compatibility rules — for example, O− donors can match requests from all blood types.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>What happens if no donor is found?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">If no compatible donor accepts within 48 hours, the request is marked expired and the receiver is notified. We recommend also contacting local hospitals and blood banks for critical cases.</div>
+      </div>
+    </div>
+    <div class="faq-col">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>Can I register as both a donor and a receiver?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">Currently each account has a single role. If your situation changes, contact our admin team to update your role. We plan to support multi-role accounts in a future update.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>How are donors notified about requests?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">Donors receive both an email alert and an in-app notification. Critical urgency requests trigger immediate notifications; medium and low urgency requests are batched to avoid notification fatigue.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>Is there a mobile app?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">The web application is fully mobile-responsive and works excellently on all devices. A dedicated React Native mobile app is on our development roadmap for the next release.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question"><h4>How is donation completion verified?</h4><div class="faq-toggle"></div></div>
+        <div class="faq-answer">Both the donor and receiver must confirm completion through the platform. The donor clicks "Mark Complete" after donating. The system then automatically applies the 90-day eligibility restriction and logs the donation history.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo footer-logo">
+        <svg class="logo-icon" viewBox="0 0 32 38" fill="none">
+          <path d="M16 2C16 2 29 14 29 22.5C29 30.5 23.2 36 16 36C8.8 36 3 30.5 3 22.5C3 14 16 2 16 2Z" fill="#C8102E"/>
+          <path d="M11 17C13 21 16 23 16 23C16 23 19 21 21 17" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        REDDROP
+      </a>
+      <p>A secure, intelligent platform connecting voluntary blood donors with patients in need. Built for emergencies, designed with care.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links-wrap">
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#register">Register</a>
+        <a href="#">Search donors</a>
+        <a href="#">Admin login</a>
+      </div>
+      <div class="footer-col">
+        <h5>Information</h5>
+        <a href="#faq">FAQ</a>
+        <a href="#">Eligibility guide</a>
+        <a href="#">Blood type guide</a>
+        <a href="#">Safety guidelines</a>
+        <a href="#">Privacy policy</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="#">Emergency helpline</a>
+        <a href="#">Report an issue</a>
+        <a href="#">Partner with us</a>
+        <a href="#">Academic info</a>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <h5>Stay Informed</h5>
+      <p>Get updates on urgent blood requests in your area.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="your@email.com">
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 REDDROP Blood Donor & Receiver Network. Software Engineering Project · Group-05.</p>
+    <p>Built with <span class="heart">♥</span> to save lives.</p>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <div class="toast-icon">✓</div>
+  <div>
+    <div class="toast-title" id="toast-title">Registered successfully!</div>
+    <div class="toast-body" id="toast-body">Welcome to REDDROP. Check your email to verify your account.</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
